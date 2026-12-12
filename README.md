@@ -9,7 +9,7 @@ It is a static web page with no build step and no server of its own. Each person
 - **Composes from a story.** Describe a scene, a feeling or an exact instruction, optionally with moments that must land at fixed clock times. The page fits the speed so each moment falls on the first beat of its section.
 - **Changes what you point at.** Drag across the music to aim at part of it, then say what should happen there. Only what you aimed at can change. Every change can be compared with the state before it, and undone.
 - **Talks it through first.** "Talk it through first" asks the model for advice and leaves the music as it is.
-- **Reads and writes MIDI.** Type 0 and type 1 files come in exactly. The handover pack is a `.zip` holding a MIDI file, with one named track per part, speed changes, time signatures and a marker at each moment, and a note for the musician.
+- **Reads and writes MIDI.** Type 0 and type 1 files come in exactly. The handover pack is a `.zip` holding a MIDI file, with one named track per part, speed changes, time signatures and a marker at each moment, and a note for the musician. The MIDI file has been tested to play on the Windows General MIDI synthesizer and on a Yamaha DGX keyboard over USB MIDI.
 - **Keeps your work in this browser.** Pieces, their history and your library are saved in the browser's `localStorage`.
 
 ## Using it
