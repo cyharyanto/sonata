@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Figtree:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/core.js" defer></script>
+<script src="js/ai.js" defer></script>
+<script src="js/material.js" defer></script>
+<script src="js/synth.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/connection.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <details class="conn" id="conn" open>
+    <summary>Model connection: <b id="connState">not connected</b></summary>
+    <div class="conn-grid">
+      <label>Provider
+        <select id="cfgProvider">
+          <option value="anthropic">Anthropic Messages API</option>
+          <option value="openai">OpenAI-compatible (OpenAI, OpenRouter, others)</option>
+        </select>
+      </label>
+      <label>Endpoint <input id="cfgEndpoint" class="wide" type="url" autocomplete="off" spellcheck="false"></label>
+      <label>API key <input id="cfgKey" class="secret" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="Paste a key"></label>
+      <label>Model <input id="cfgModel" type="text" list="cfgModels" autocomplete="off" spellcheck="false"></label>
+      <datalist id="cfgModels"></datalist>
+      <button class="btn small" id="cfgForget" type="button">Clear key</button>
+    </div>
+    <p class="hint">The key stays in this tab's memory only. It is not saved, and it is gone when you reload or close the tab. It is sent only to the endpoint above. For Claude in Amazon Bedrock, use an Anthropic Messages endpoint such as https://bedrock-mantle.us-east-1.api.aws/anthropic with a Bedrock API key and a Bedrock model ID.</p>
+  </details>
+  <header class="top">
+    <div class="brand">Sonata</div>
+    <nav class="top-actions" aria-label="Main">
+      <button class="btn" id="btnNew" type="button">New piece</button>
+      <button class="btn only-wide" id="btnWork" type="button">My work</button>
+      <button class="btn only-wide" id="btnLibrary" type="button">Library</button>
+      <button class="btn only-wide" id="btnHandover" type="button">Hand over</button>
+      <div class="seg only-wide" role="group" aria-label="How much musical detail to show">
+        <button id="viewPlain" type="button" aria-pressed="true">Plain words</button>
+        <button id="viewMusician" type="button" aria-pressed="false">Musician</button>
+      </div>
+      <button class="btn quiet only-wide" id="btnAbout" type="button">About</button>
+      <button class="btn only-small" id="btnMenu" type="button">Menu</button>
+    </nav>
+  </header>
+  <main class="main">
+    <section class="stagecol" aria-label="The music">
+      <div class="piecehead">
+        <h1><button class="titlebtn" id="pieceTitle" type="button" title="Rename this piece"></button></h1>
+        <span class="badge" id="exampleBadge" hidden>Example</span>
+        <span class="save" id="saveStatus"></span>
+      </div>
+      <button class="purpose" id="purposeBtn" type="button" title="Change what this music is for"></button>
+      <div class="ribbon" id="ribbon">
+        <div class="lane-labels" id="laneLabels"></div>
+        <div class="ribbon-scroll" id="ribbonScroll">
+          <div class="ribbon-content" id="ribbonContent">
+            <div id="flags"></div>
+            <div id="sects"></div>
+            <canvas id="score" role="img" aria-label="Picture of the music"></canvas>
+            <div id="overlay"><div id="playhead"></div></div>
+          </div>
+        </div>
+        <div class="aimbanner" id="aimBanner" hidden></div>
+      </div>
+      <div class="transport">
+        <button class="playbtn" id="btnPlay" type="button" aria-label="Play"></button>
+        <div class="clock num" id="clock"></div>
+        <button class="btn small" id="btnPlayAim" type="button" hidden>Play my aim</button>
+        <span class="grow"></span>
+        <button class="btn small" id="btnMoment" type="button">Mark a moment here</button>
+        <button class="btn small" id="btnHistory" type="button">Every state</button>
+        <div class="seg" role="group" aria-label="Zoom">
+          <button id="zoomOut" type="button" aria-label="Zoom out">&minus;</button>
+          <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <p class="hint" id="stageHint"></p>
+      <div class="comparebar" id="compareBar" hidden></div>
+      <details class="checks" id="checks"></details>
+    </section>
+    <section class="talk" aria-label="Say what should happen">
+      <div class="feed" id="feed"></div>
+      <form class="composer" id="composer">
+        <div class="aimchips" id="aimChips"></div>
+        <label class="lab" for="say" id="sayLabel">Say what should happen</label>
+        <textarea id="say" rows="2" placeholder="A scene, a feeling, something that bothers you, or an exact instruction"></textarea>
+        <div class="composer-row">
+          <button class="playbtn mini only-small" id="btnPlay2" type="button" aria-label="Play"></button>
+          <button class="btn small" id="btnAim" type="button">Aim</button>
+          <button class="btn small only-wide" id="btnPhrases" type="button">Ways of asking</button>
+          <span class="grow"></span>
+          <button class="btn" id="btnTalk" type="button">Talk it through first</button>
+          <button class="btn primary" id="btnDo" type="submit">Do it</button>
+        </div>
+        <p class="cost" id="costNote"></p>
+      </form>
+    </section>
+  </main>
+</div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="live" class="sr" aria-live="polite"></div>
+</body>
+</html>
