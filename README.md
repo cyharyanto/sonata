@@ -37,7 +37,7 @@ The endpoint must accept requests from a web page (CORS). The Anthropic API and 
 
 ### Where the API key goes
 
-The key is held in the page's memory for as long as the tab is open. It is never written to `localStorage`, `sessionStorage`, cookies, the URL or the page, and it is sent only to the endpoint you entered. Reloading or closing the tab forgets it; **Clear key** forgets it at once. Each request is billed to that key.
+The key is held in the page's memory for as long as the tab is open. It is never written to `localStorage`, `sessionStorage`, cookies, the URL or the page's markup, and it is sent only to the endpoint you entered. Reloading or closing the tab forgets it; **Clear key** forgets it at once. Each request is billed to that key.
 
 Everything else you type, including your stories and the music, goes to the same endpoint as part of each request, because the model keeps no memory between requests.
 
@@ -73,6 +73,7 @@ js/synth.js         sketch playback with the Web Audio API
 js/store.js         saving pieces and the library in the browser
 js/connection.js    the model connection: Anthropic and OpenAI-compatible streaming, file downloads
 js/app.js           the interface
+docs/               the product spec Sonata is built from (PDF)
 ```
 
 The scripts are plain browser scripts, loaded in that order with `defer`. `core.js` and `ai.js` also load in Node:
@@ -87,4 +88,4 @@ The code is licensed under the [GNU Affero General Public License](LICENSE), ver
 
 ## Credit
 
-Built from "Tell Your Story With Music: Customer Stories and Product Spec" by Christoforus Yoga Haryanto, licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). A few of the starter requests adapt that spec's customer quotes. The example piece, the library clips and the sketch sounds were written for this page.
+Built from ["Tell Your Story With Music: Customer Stories and Product Spec"](docs/Tell-Your-Story-With-Music-Customer-Stories-and-Product-Spec.pdf) by Christoforus Yoga Haryanto, licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). A few of the starter requests adapt that spec's customer quotes. The example piece, the library clips and the sketch sounds were written for this page.
